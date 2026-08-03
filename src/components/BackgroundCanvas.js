@@ -19,8 +19,8 @@ export default function BackgroundCanvas() {
       end: "bottom bottom",
       scrub: true,
       onUpdate: (self) => {
-        // Increase opacity of dark overlay as scroll increases (0.72 -> 0.95)
-        const baseOpacity = 0.72 + self.progress * 0.23;
+        // Increase opacity of dark overlay as scroll increases (0.80 -> 0.95)
+        const baseOpacity = 0.80 + self.progress * 0.15;
         if (overlayRef.current) {
           gsap.to(overlayRef.current, {
             opacity: baseOpacity,
@@ -84,8 +84,8 @@ export default function BackgroundCanvas() {
         className="fixed inset-0 pointer-events-none z-1"
         style={{
           background:
-            "linear-gradient(90deg, rgba(8,12,20,0.88) 0%, rgba(8,12,20,0.60) 40%, rgba(8,12,20,0.30) 100%)",
-          opacity: 0.72,
+            "linear-gradient(135deg, rgba(8,12,20,0.86) 0%, rgba(8,12,20,0.82) 50%, rgba(8,12,20,0.88) 100%)",
+          opacity: 0.80,
         }}
       />
     </>
