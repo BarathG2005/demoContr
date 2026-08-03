@@ -12,23 +12,38 @@ export default function BackgroundCanvas() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // ScrollTrigger to animate overlay opacity as the user scrolls down
-    const trigger = ScrollTrigger.create({
-      trigger: "body",
-      start: "top top",
-      end: "bottom bottom",
-      scrub: true,
-      onUpdate: (self) => {
-        // Increase opacity of dark overlay as scroll increases (0.80 -> 0.95)
-        const baseOpacity = 0.80 + self.progress * 0.15;
-        if (overlayRef.current) {
-          gsap.to(overlayRef.current, {
-            opacity: baseOpacity,
-            duration: 0.5,
-            overwrite: "auto",
-          });
-        }
-      },
+    const mm = gsap.matchMedia();
+
+    // Only run scrolltrigger opacity adjustments on desktop (> 1024px)
+    mm.add("(min-width: 1024px)", () => {
+      const trigger = ScrollTrigger.create({
+        trigger: "body",
+        start: "top top",
+        end: "bottom bottom",
+        scrub: true,
+        onUpdate: (self) => {
+          // Increase opacity of dark overlay as scroll increases (0.80 -> 0.95)
+          const baseOpacity = 0.80 + self.progress * 0.15;
+          if (overlayRef.current) {
+            gsap.to(overlayRef.current, {
+              opacity: baseOpacity,
+              duration: 0.5,
+              overwrite: "auto",
+            });
+          }
+        },
+      });
+
+      return () => {
+        trigger.kill();
+      };
+    });
+
+    // On mobile (< 1024px), use static safe contrast without scroll listeners
+    mm.add("(max-width: 1023px)", () => {
+      if (overlayRef.current) {
+        overlayRef.current.style.opacity = "0.85";
+      }
     });
 
     // Attempt video play on mount
@@ -39,7 +54,7 @@ export default function BackgroundCanvas() {
     }
 
     return () => {
-      trigger.kill();
+      mm.revert();
     };
   }, []);
 
